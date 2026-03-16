@@ -40,17 +40,34 @@ export default function ContactPage() {
 
   async function onSubmit(data: FormValues) {
     setIsSubmitting(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    console.log("Form submitted:", data);
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    reset();
-    
-    // Reset success message after 5 seconds
-    setTimeout(() => {
-      setIsSuccess(false);
-    }, 5000);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      console.log("Form successfully submitted via API");
+      setIsSuccess(true);
+      reset();
+      
+      // Reset success message after 5 seconds
+      setTimeout(() => {
+        setIsSuccess(false);
+      }, 5000);
+    } catch (error) {
+      console.error("Submission error:", error);
+      // We could add an error state here, but for now we'll just log it
+      alert("There was an error sending your message. Please try calling us directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
