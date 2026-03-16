@@ -3,123 +3,127 @@ import { ServiceCard } from "@/components/ui-custom/ServiceCard";
 import { DoctorCard } from "@/components/ui-custom/DoctorCard";
 import { TestimonialSlider } from "@/components/ui-custom/TestimonialSlider";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { Activity, Bone, Stethoscope, UserPlus, HeartPulse, Workflow, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Activity, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
+import { SERVICES, WHY_CHOOSE_US, DOCTORS, FAQS } from "@/lib/constants";
+import * as motion from "framer-motion/client";
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-24">
+    <div className="flex flex-col gap-24 overflow-hidden">
       {/* Hero Section */}
       <HeroSection />
 
       {/* Services Overview */}
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Specialized Services</h2>
-          <p className="text-muted-foreground text-lg">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
+          <h2 className="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight text-foreground">Our Specialized Services</h2>
+          <p className="text-muted-foreground text-lg md:text-xl font-medium leading-relaxed">
             We offer evidence-based, highly personalized physiotherapy and rehabilitation programs for rapid recovery.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <ServiceCard
-            title="Non-Surgical Spinal Decompression"
-            description="Advanced treatment for slipped discs, sciatica, and chronic back pain without undergoing surgery."
-            href="/services/back-pain"
-            icon={Activity}
-            featured={true}
-          />
-          <ServiceCard
-            title="Sports Injury Rehabilitation"
-            description="Get back to your peak performance with sport-specific physical therapy and strength training routines."
-            href="/services/sports-injury"
-            icon={UserPlus}
-          />
-          <ServiceCard
-            title="Post-Surgery Rehab"
-            description="Comprehensive post-operative care to restore mobility, reduce pain, and regain functional independence."
-            href="/services/post-surgery"
-            icon={HeartPulse}
-          />
-          <ServiceCard
-            title="Manual Therapy"
-            description="Expert joint and soft-tissue mobilization techniques to reduce stiffness and improve your range of motion."
-            href="/services/manual-therapy"
-            icon={Workflow}
-          />
-          <ServiceCard
-            title="Neurological Physiotherapy"
-            description="Specialized care for stroke, Parkinson's, and spinal cord injuries to enhance motor control and balance."
-            href="/services/neurological"
-            icon={Stethoscope}
-          />
-          <ServiceCard
-            title="Bone & Joint Care"
-            description="Effective treatments for arthritis, osteoporosis, and general joint pain to improve daily living."
-            href="/services/orthopedic"
-            icon={Bone}
-          />
+          {SERVICES.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <ServiceCard
+                key={index}
+                title={service.title}
+                description={service.description}
+                href={service.href}
+                icon={<Icon className="h-6 w-6" />}
+                featured={service.featured}
+                index={index}
+              />
+            );
+          })}
         </div>
 
-        <div className="mt-12 text-center">
-          <Link href="/services" className="inline-flex h-11 items-center justify-center rounded-full border border-border bg-background hover:bg-neutral-50 hover:text-foreground hover:shadow-md px-8 text-sm md:text-base font-medium shadow-sm transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mt-14 text-center"
+        >
+          <Link href="/services" className="inline-flex h-14 items-center justify-center rounded-full border-2 border-primary/20 bg-background hover:border-primary hover:bg-primary/5 hover:-translate-y-1 px-10 text-base font-bold shadow-sm transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
             View All Treatments
           </Link>
-        </div>
+        </motion.div>
       </section>
 
       {/* Why Choose Us */}
       <section className="bg-secondary/10 py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative rounded-3xl overflow-hidden shadow-xl border h-[500px] bg-secondary/30 flex items-center justify-center group">
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6 }}
+              className="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(30,58,138,0.15)] border border-border/50 h-[500px] bg-secondary/30 flex items-center justify-center group"
+            >
               <div className="absolute inset-0 w-full h-full">
-                <img
-                  src="/images/clinic_reception_1773337311381.png"
-                  alt="Modern Clinic Reception"
-                  className="w-full h-full object-cover"
+                <Image
+                  src="/images/clinic_reception_1773682923805.png"
+                  alt="Modern Clinic Reception at Core Health"
+                  fill
+                  className="object-cover transition-transform duration-[20s] group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/30 mix-blend-multiply transition-opacity group-hover:opacity-75"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/30 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-60"></div>
               </div>
-              <div className="relative z-10 flex flex-col items-center gap-4">
-                <div className="w-20 h-20 bg-background rounded-full shadow-lg flex items-center justify-center">
-                  <Activity className="w-10 h-10 text-primary" />
+              <div className="relative z-10 flex flex-col items-center gap-4 group-hover:scale-105 transition-transform duration-500">
+                <div className="w-24 h-24 bg-background/95 backdrop-blur-md rounded-full shadow-2xl flex items-center justify-center">
+                  <Activity className="w-12 h-12 text-primary" />
                 </div>
-                <span className="font-semibold text-lg bg-background px-4 py-2 rounded-full shadow-sm">State of the Art Clinic</span>
+                <span className="font-bold text-lg bg-background/95 backdrop-blur-md px-6 py-2.5 rounded-full shadow-xl">State of the Art Clinic</span>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="space-y-8">
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="space-y-8"
+            >
               <div>
-                <span className="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Why Choose CorePhysio</span>
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
+                <span className="text-primary font-bold tracking-wider uppercase text-sm mb-3 block">Why Choose Core Health</span>
+                <h2 className="text-4xl md:text-5xl font-extrabold mb-6 text-foreground leading-tight tracking-tight">
                   World-Class Care,<br /> Right Here in Vapi
                 </h2>
-                <p className="text-muted-foreground text-lg leading-relaxed">
+                <p className="text-muted-foreground text-lg md:text-xl font-medium leading-relaxed">
                   We are committed to providing the highest standard of physical therapy. Our holistic approach treats the root cause of your pain, not just the symptoms.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {[
-                  "Highly Qualified Experts",
-                  "Advanced Medical Equipment",
-                  "Personalized Care Plans",
-                  "No-Wait Appointments",
-                  "Over 5000+ Success Stories",
-                  "Clean, Modern Facility"
-                ].map((feature, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <CheckCircle2 className="w-6 h-6 text-emerald-500 shrink-0" />
-                    <span className="font-medium text-foreground">{feature}</span>
-                  </div>
+                {WHY_CHOOSE_US.map((feature, i) => (
+                  <motion.div 
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.3, delay: 0.4 + (i * 0.1) }}
+                    key={i} className="flex items-center gap-4 bg-background p-3 rounded-xl border border-border/50 shadow-sm"
+                  >
+                    <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+                    <span className="font-bold text-foreground">{feature}</span>
+                  </motion.div>
                 ))}
               </div>
 
-              <Link href="/about" className="inline-flex h-11 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-8 text-base font-medium shadow-md transition-colors mt-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+              <Link href="/about" className="inline-flex h-14 items-center justify-center rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-10 text-base font-bold shadow-xl shadow-primary/20 hover:-translate-y-1 transition-all duration-300 mt-6 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
                 Learn More About Us
               </Link>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -139,22 +143,18 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <DoctorCard
-            name="Dr. Hemangi Patel"
-            specialization="Chief Physiotherapist & Spine Specialist"
-            experience="15+ Years"
-            description="Specializes in non-surgical spinal decompression, complex back pain cases, and neurological rehab."
-            certifications={["M.P.T (Orthopedics)", "Certified Manual Therapist", "Spine Care Expert"]}
-            reviews={142}
-          />
-          <DoctorCard
-            name="Dr. Komal Shukla"
-            specialization="Sports Rehab Specialist"
-            experience="10+ Years"
-            description="Expert in post-surgical knee and shoulder rehabilitation, treating professional athletes and sport enthusiasts."
-            certifications={["M.P.T (Sports)", "Kinesiotaping Certified", "Dry Needling Expert"]}
-            reviews={98}
-          />
+          {DOCTORS.map((doctor, index) => (
+            <DoctorCard
+              key={index}
+              name={doctor.name}
+              specialization={doctor.specialization}
+              experience={doctor.experience}
+              description={doctor.description}
+              certifications={doctor.certifications}
+              reviews={doctor.reviews}
+              index={index}
+            />
+          ))}
         </div>
       </section>
 
@@ -169,6 +169,21 @@ export default function Home() {
           </div>
 
           <TestimonialSlider />
+        </div>
+      </section>
+
+      {/* Location */}
+      <section className="bg-secondary/10 py-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Find Us on Google Maps</h2>
+            <p className="text-muted-foreground text-lg">
+              Visit our state-of-the-art clinic conveniently located in Shoppers Gate, Vapi.
+            </p>
+          </div>
+          <div className="rounded-3xl overflow-hidden shadow-xl border h-[450px] bg-muted relative">
+             <iframe src="https://maps.google.com/maps?q=Core%20Health%20Physiotherapy%20%26%20Rehab%20Center%20-%20VAPI,%20Shop%20No.128,%20Shoppers%20Gate&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style={{border:0}} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+          </div>
         </div>
       </section>
 
@@ -192,30 +207,16 @@ export default function Home() {
 
           <div>
             <Accordion defaultValue={["item-1", "item-2"]}>
-              <AccordionItem value="item-1" className="border-b-border/60">
-                <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline hover:text-primary">What should I expect during my first visit?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">
-                  Your first visit includes a comprehensive assessment by our expert physiotherapists. We will review your medical history, perform physical tests to identify the root cause of your pain, and create a customized treatment plan tailored to your needs.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2" className="border-b-border/60">
-                <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline hover:text-primary">Is physiotherapy painful?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">
-                  While you may experience some mild discomfort or soreness during certain stretches and exercises, physiotherapy should not be intensely painful. Our therapists constantly communicate with you to ensure treatments are within your comfort level.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3" className="border-b-border/60">
-                <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline hover:text-primary">Do I need a doctor's referral?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">
-                  No, you do not need a direct referral from a doctor to book an assessment with us. You can contact us directly to begin your recovery journey. However, if using health insurance, your provider might require one.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-4" className="border-b-border/60">
-                <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline hover:text-primary">How long is each session?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">
-                  A typical session lasts between 45 to 60 minutes, depending on the complexity of your condition and the specific modalities or exercises required for your treatment that day.
-                </AccordionContent>
-              </AccordionItem>
+              {FAQS.map((faq) => (
+                <AccordionItem key={faq.value} value={faq.value} className="border-b-border/60">
+                  <AccordionTrigger className="text-left font-semibold text-lg hover:no-underline hover:text-primary">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground leading-relaxed">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
             </Accordion>
           </div>
         </div>

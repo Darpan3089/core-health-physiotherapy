@@ -54,32 +54,32 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #24367A; /* Core Health Dark Blue */
+  --primary: #1e3a8a; /* Deep Trust Blue */
   --primary-foreground: #FFFFFF;
-  --secondary: #e8f5e9; /* Soft Green Accent bg */
-  --secondary-foreground: #1D9C49; /* Logo Green text */
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: #fff3e0; /* Soft Orange bg */
-  --accent-foreground: #F58220; /* Orange text */
+  --secondary: #f0fdf4; /* Soft Medical Green bg */
+  --secondary-foreground: #166534; /* Green text */
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --accent: #eff6ff; /* Soft Blue bg for interaction */
+  --accent-foreground: #1e40af; /* Blue interaction text */
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: #24367A;
-  --chart-1: #24367A;
-  --chart-2: #1D9C49;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #1e3a8a;
+  --chart-1: #1e3a8a;
+  --chart-2: #166534;
   --chart-3: #F58220;
   --chart-4: oklch(0.488 0.243 264.376);
   --chart-5: oklch(0.424 0.199 265.638);
-  --radius: 0.75rem; /* slightly larger radius for softer healthcare look */
+  --radius: 1rem; /* Premium generous rounded corners */
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #24367A;
+  --sidebar-primary: #1e3a8a;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: #24367A;
+  --sidebar-ring: #1e3a8a;
 }
 
 .dark {

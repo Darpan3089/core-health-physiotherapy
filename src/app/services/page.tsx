@@ -24,37 +24,37 @@ export default function ServicesPage() {
             title="Back Pain & Sciatica"
             description="Our non-surgical spinal decompression therapy relieves pressure on discs and nerves, offering long-term relief from chronic back pain."
             href="/services/back-pain"
-            icon={Activity}
+            icon={<Activity className="h-6 w-6" />}
           />
           <ServiceCard 
             title="Neck Pain Treatment"
             description="Targeted manual therapy and mobilization techniques to alleviate stiffness, cervical spondylosis, and tension headaches."
             href="/services/neck-pain"
-            icon={Workflow}
+            icon={<Workflow className="h-6 w-6" />}
           />
           <ServiceCard 
             title="Sports Injury Rehabilitation"
             description="Accelerate your return to play with our specialized sports physical therapy, kinesiotaping, and functional strength conditioning."
             href="/services/sports-injury"
-            icon={UserPlus}
+            icon={<UserPlus className="h-6 w-6" />}
           />
           <ServiceCard 
             title="Post-Surgery Rehab"
             description="Crucial post-operative care following joint replacements, ACL repairs, or spinal surgeries to restore normal function safely."
             href="/services/post-surgery"
-            icon={HeartPulse}
+            icon={<HeartPulse className="h-6 w-6" />}
           />
           <ServiceCard 
             title="Neurological Physiotherapy"
             description="Enhance motor control, balance, and independence after stroke, spinal cord injury, or living with Parkinson's disease."
             href="/services/neurological"
-            icon={Stethoscope}
+            icon={<Stethoscope className="h-6 w-6" />}
           />
           <ServiceCard 
             title="Geriatric & Joint Care"
             description="Gentle, effective treatments for age-related conditions like osteoarthritis, osteopenia, and improving overall balance to prevent falls."
             href="/services/geriatric"
-            icon={Bone}
+            icon={<Bone className="h-6 w-6" />}
           />
         </div>
       </section>

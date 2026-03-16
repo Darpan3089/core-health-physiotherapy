@@ -13,9 +13,14 @@ export function Footer() {
               <div className="bg-primary/10 p-2 rounded-xl">
                 <Activity className="h-6 w-6 text-primary" />
               </div>
-              <span className="font-bold text-xl tracking-tight text-foreground">
-                Core <span className="text-primary">Health</span>
-              </span>
+              <div className="flex flex-col">
+                <span className="font-bold text-xl tracking-tight text-foreground leading-tight">
+                  Core <span className="text-primary">Health</span>
+                </span>
+                <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                  Physiotherapy & Rehab Center - VAPI
+                </span>
+              </div>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs pt-2">
               Advanced physiotherapy and spine care center dedicated to helping you recover faster and live a pain-free life.
@@ -67,7 +72,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-primary shrink-0" />
-                <span>+91 63548 65059</span>
+                <span>+91 63548 65059 / +91 89803 83902</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-primary shrink-0" />
